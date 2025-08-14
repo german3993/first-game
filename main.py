@@ -2,6 +2,7 @@ from constants import *
 from circleshape import *
 from player import *
 from asteroidfield import *
+from shot import *
 import pygame
 import sys
 
@@ -13,12 +14,17 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    #Groups:
     updatables_group = pygame.sprite.Group()
     drawables_group = pygame.sprite.Group()
     asteroids_group = pygame.sprite.Group()
+    shots_group = pygame.sprite.Group()
+    #Containers:
     AsteroidField.containers = (updatables_group)
     Asteroid.containers = (updatables_group, drawables_group, asteroids_group)
     Player.containers = (updatables_group, drawables_group)
+    Shot.containers = (updatables_group, drawables_group, shots_group)
+    #Objects:
     player_one = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     asteroid_field = AsteroidField()
     while True:
