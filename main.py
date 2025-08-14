@@ -3,6 +3,7 @@ from circleshape import *
 from player import *
 from asteroidfield import *
 import pygame
+import sys
 
 def main():
     pygame.init()
@@ -26,6 +27,9 @@ def main():
                 return
         screen.fill("black")
         updatables_group.update(dt)
+        for asteroid in asteroids_group:
+            if asteroid.collision(player_one) == True:
+                sys.exit("Game Over!")
         for object in drawables_group:
             object.draw(screen)
         pygame.display.flip()
