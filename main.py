@@ -39,7 +39,7 @@ def main():
             for bullet in shots_group:
                 if bullet.collision(asteroid) == True:
                     bullet.kill()
-                    asteroid.kill()
+                    asteroid.split()
         for object in drawables_group:
             object.draw(screen)
         pygame.display.flip()
